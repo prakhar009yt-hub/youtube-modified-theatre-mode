@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineScreen</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <main class="shell">
+    <!-- Brand & Master Power -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="CineScreen" class="brand-icon" />
+        <div class="brand-text">
+          <div class="brand-row">
+            <h1>CineScreen</h1>
+            <span id="statusPill" class="auto-pill">AUTO</span>
+          </div>
+          <p>Zero-config Windowed Cinema</p>
+        </div>
+      </div>
+
+      <button id="powerBtn" class="power-btn active" type="button" title="Toggle CineScreen On/Off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 3v9"></path>
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Live Auto-Detection Hero Card -->
+    <section class="hero-card" id="heroCard">
+      <div class="detect-row">
+        <span class="pulse-dot" id="pulseDot"></span>
+        <span class="detect-label" id="detectStatus">Auto-detecting video player...</span>
+      </div>
+
+      <div class="video-title" id="detectedTitle">Open any YouTube or streaming video — Theater button upgrades automatically.</div>
+
+      <button id="toggleWfsBtn" class="hero-action-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="3"></rect>
+          <path d="M14.5 8.5h3.5V12"></path>
+          <path d="M9.5 15.5H6V12"></path>
+        </svg>
+        <span id="toggleWfsText">Enter Windowed Fullscreen</span>
+      </button>
+    </section>
+
+    <!-- Pause Info Delay Segmented Control -->
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">Idle-Pause Cinema Info</span>
+        <span class="panel-sub" id="delayReadout">3s cursor idle</span>
+      </div>
+
+      <div class="segmented" id="delaySegments">
+        <button type="button" data-delay="1.5">1.5s</button>
+        <button type="button" data-delay="3" class="selected">3s</button>
+        <button type="button" data-delay="5">5s</button>
+        <button type="button" data-delay="8">8s</button>
+        <button type="button" data-delay="0">Off</button>
+      </div>
+    </section>
+
+    <!-- Minimal Feature Chips (All Active by Default) -->
+    <section class="chips-grid">
+      <button type="button" class="feature-chip active" id="chipTheater">
+        <div class="chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+            <path d="M14 9h4v4M10 15H6v-4"></path>
+          </svg>
+        </div>
+        <div class="chip-copy">
+          <span class="chip-name">Theater → Windowed</span>
+          <span class="chip-state">Native button upgraded</span>
+        </div>
+      </button>
+
+      <button type="button" class="feature-chip active" id="chipTopBar">
+        <div class="chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+            <path d="M3 9h18"></path>
+          </svg>
+        </div>
+        <div class="chip-copy">
+          <span class="chip-name">Cinema Header Bar</span>
+          <span class="chip-state">Title, Back &amp; PiP</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- Shortcuts Footer -->
+    <footer class="footer">
+      <div class="shortcut-item"><kbd>T</kbd> YouTube</div>
+      <div class="shortcut-item"><kbd>Alt</kbd>+<kbd>W</kbd> Any Site</div>
+      <div class="shortcut-item"><kbd>Esc</kbd> Exit</div>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

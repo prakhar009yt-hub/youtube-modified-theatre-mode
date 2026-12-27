@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "CineScreen — Windowed Fullscreen & Pause Info",
+  "version": "1.7.0",
+  "description": "Auto-detects video players on YouTube and streaming sites, makes Theater Mode enter Windowed Fullscreen, and shows cinema info on pause.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "popup.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CineScreen — Auto Windowed Fullscreen",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
