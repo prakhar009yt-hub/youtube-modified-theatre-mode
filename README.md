@@ -1,29 +1,53 @@
-# CineScreen — Windowed Fullscreen & Pause Info Overlay
+# 🎬 YouTube Modified Theatre Mode — CineScreen
 
-A zero-config Manifest V3 browser extension (Chrome, Edge, Brave, Opera, Vivaldi) for **YouTube** and **HTML5 / streaming video platforms**.
+![Version](https://img.shields.io/badge/version-1.7.0-34d399?style=flat-square)
+![Manifest](https://img.shields.io/badge/Manifest-V3-38bdf8?style=flat-square)
+![Browsers](https://img.shields.io/badge/Chrome%20%7C%20Edge%20%7C%20Brave-supported-a78bfa?style=flat-square)
 
-## Key Capabilities
+A zero-config browser extension that turns **Theater Mode** on YouTube (and other video streaming sites) into a smooth **Windowed Fullscreen** cinema view, with a Netflix-style **info overlay** that appears when you pause.
 
-1. **Theater Mode → `100vw × 100vh` Windowed Fullscreen (120fps GPU FLIP)**
-   - **YouTube**: Keeps YouTube's native Theater Mode button icon untouched while upgrading its click action (and the `T` shortcut) into a smooth `120fps` GPU-composited Windowed Fullscreen transition that fills 100% of the browser viewport while keeping tabs and address bar accessible.
-   - **Streaming Platforms**: Automatically detects native Theater/Widescreen buttons across video players or seamlessly injects a matching Windowed Fullscreen icon button beside the player's Fullscreen control (plus global `Alt + W` support and cross-origin `<iframe>` player bridging).
-2. **Fullscreen-Style Scrollable Below-the-Fold Content**
-   - Scrolling down below the `100vh` cinema stage smoothly reveals comments, descriptions, episodes, and recommendations styled in a cohesive dark fullscreen layout without reparenting or interrupting `<video>` / `<iframe>` playback.
-3. **Cinematic Top Bar & Idle Cursor Auto-Hide**
-   - Auto-hiding top header with `←` exit button, centered video/movie title, and Picture-in-Picture toggle. Automatically hides both header and cursor after `2.6s` of stillness during playback.
-4. **Smart Idle-Pause Cinema Info Overlay**
-   - Activates **only** in Windowed Fullscreen, Native Fullscreen, or dedicated full-viewport cinema pages after the video is paused and the cursor stays still for `3s` (configurable: `1.5s` / `3s` / `5s` / `8s` / `Off` in the toolbar popup).
-   - Displays channel + active YouTube chapter eyebrow, balanced display title (or official movie title logo), `Year · Duration · ★ Rating / Views · [4K / FHD / HD / Content Rating]`, and a clean synopsis.
-   - Immediately fades out when the cursor moves or playback resumes, and re-appears if the cursor stops moving again while paused.
+| Windowed Fullscreen | Idle-Pause Info Overlay |
+| :---: | :---: |
+| ![Windowed Fullscreen](assets/preview-windowed.png) | ![Pause Info Overlay](assets/preview-pause-info.png) |
 
-## Shortcuts
+## ✨ Features
 
-- **`T`** — Toggle Windowed Fullscreen on YouTube
-- **`Alt + W`** — Toggle Windowed Fullscreen on any video streaming site
-- **`Esc`** — Exit Windowed Fullscreen
+- **Theater → Windowed Fullscreen** — YouTube's native Theater button (and the `T` key) keeps its original icon but now expands the video to fill the whole browser window (`100vw × 100vh`) with a 120fps GPU-composited transition. Tabs and the address bar stay visible.
+- **Works on other streaming sites** — auto-detects Theater/Widescreen buttons, or adds a matching button next to the player's Fullscreen control. Embedded `<iframe>` players are supported too. Press `Alt + W` anywhere.
+- **Scroll for more** — scroll below the video to see comments, description and recommendations in a dark fullscreen-style layout, without interrupting playback.
+- **Cinematic top bar** — back arrow, centered title and Picture-in-Picture button. The bar and cursor auto-hide after a few seconds of stillness.
+- **Idle-pause info overlay** — after pausing with the cursor still for 3s, shows the channel/genre (plus current YouTube chapter), title, `Year · Duration · ★ Rating/Views · [Badge]` and a short synopsis. Moving the mouse hides it instantly; it comes back when the cursor rests again. Only shown in Windowed Fullscreen or Fullscreen.
+- **Settings popup** — power toggle, delay picker (`1.5s / 3s / 5s / 8s / Off`), and feature switches.
 
-## Installation (Load Unpacked)
+## ⌨️ Shortcuts
 
-1. Navigate to `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
-2. Enable **Developer mode** (top-right toggle).
-3. Click **Load unpacked** and select `c:\New folder\extension\youtube`.
+| Key | Action |
+| --- | --- |
+| `T` | Toggle Windowed Fullscreen on YouTube |
+| `Alt + W` | Toggle Windowed Fullscreen on any video site |
+| `Esc` | Exit Windowed Fullscreen |
+
+## 📦 Installation
+
+1. Download `cinescreen-v1.7.0.zip` from the [latest release](https://github.com/prakhar009yt-hub/youtube-modified-theatre-mode/releases/latest) and unzip it (or clone this repo).
+2. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
+3. Turn on **Developer mode** (top-right).
+4. Click **Load unpacked** and select the unzipped folder.
+5. Open any YouTube video and click the Theater button (or press `T`).
+
+> **Updating:** after replacing the files, click the **↻ Reload** button on the CineScreen card in `chrome://extensions`, then refresh your video tab.
+
+## 🗂️ Project Structure
+
+```
+├── manifest.json   # MV3 manifest
+├── background.js   # Service worker: defaults + injection into open tabs
+├── content.js      # Player detection, Windowed Fullscreen, FLIP animation, pause overlay
+├── styles.css      # Cinema layout, top bar and overlay styling
+├── popup.html/css/js  # Settings popup
+└── icons/          # Extension icons
+```
+
+## 🔒 Privacy
+
+CineScreen runs entirely in your browser. It reads page metadata (title, channel, description) only to render the pause overlay, stores settings in `chrome.storage.sync`, and sends no data anywhere.
